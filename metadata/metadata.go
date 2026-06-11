@@ -49,7 +49,7 @@ func validateKey(k string) error {
 	if len(k) == 0 {
 		return fmt.Errorf("metadata: empty key")
 	}
-	if strings.TrimSpace(k) != k {
+	if k[0] == ' ' || k[len(k)-1] == ' ' {
 		return fmt.Errorf("metadata: key %q contains leading or trailing spaces", k)
 	}
 	for _, r := range k {
